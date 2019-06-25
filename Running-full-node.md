@@ -32,8 +32,8 @@ wget https://github.com/MidasCore/java-mcashchain/releases/download/v0.1.0/confi
 nohup java -jar FullNode.jar -p your_supernode_private_key --witness -c config.conf > /dev/null 2>&1 &
 ```
 
-## Resigning Supernode
-## Stop full node
+
+# Stop full node
 ```
 kill `ps -ef | grep  FullNode.jar | grep java | grep -v grep | awk '{print $2}'`
 ```
