@@ -56,7 +56,20 @@ McashWeb.createAccount();
 |address|Mcash address|string|
 ##### Example
 ```
-mcashWeb.mcash.getAccount("MJ3DhnJbVYiV8P3eUUSzTbkuatR56zYPw2");
+mcashWeb.mcash.getAccount("M8TP6RutmttRY9BCUz7SydDZjhb7SWgSJy");
+```
+##### Output
+```
+{
+  "address": "3206180c288e08db62aa1772ba30434517d8f2a7ec",
+  "balance": 3969000000000,
+  "create_time": 1561711818000,
+  "account_resource": {
+    "latest_bandwidth_consume_time": 1561521600000,
+    "latest_free_bandwidth_consume_time": 1561521600000,
+    "latest_energy_consume_time": 1561521600000
+  }
+}
 ```
 
 ### getAccountResources
@@ -67,8 +80,19 @@ Get the account's bandwidth and energy resources.
 |address|Mcash address|string|
 ##### Example
 ```
-mcashWeb.mcash.getAccountResources("MJ3DhnJbVYiV8P3eUUSzTbkuatR56zYPw2");
+mcashWeb.mcash.getAccountResources("M8TP6RutmttRY9BCUz7SydDZjhb7SWgSJy");
 ```
+##### Output
+```
+{
+  "free_bandwidth_limit": 10000,
+  "total_bandwidth_limit": 43200000000,
+  "total_bandwidth_weight": 640693,
+  "total_energy_limit": 50000000000,
+  "total_energy_weight": 502471
+}
+```
+
 
 ### getBalance
 Get the account Mcash balance.
@@ -93,6 +117,37 @@ mcashWeb.mcash.getTransaction("87692949ef7902fa22e6752003edad1b148ee1fcef1ee43f8
 ```
 ##### Output
 ```
+{
+  "ret": [
+    {
+      "contract_result": "OK"
+    }
+  ],
+  "signature": [
+    "e5fce8e9a14045424dc17386e94b55700910f1c3e569ef0c690259cadd49e0d27deecf390f27b89d7f16c60106680bdb823ad5a78ba30d9691012d1ab8ecffb001"
+  ],
+  "tx_id": "87692949ef7902fa22e6752003edad1b148ee1fcef1ee43f87e572912ee46379",
+  "raw_data": {
+    "contract": [
+      {
+        "parameter": {
+          "value": {
+            "amount": 19900000000,
+            "owner_address": "32b436c96c6de1f50a160ed307317c275424dbe4f2",
+            "to_address": "32613f654ba1a3e43cd3120c344e32e68c67a77f27"
+          },
+          "type_url": "type.googleapis.com/protocol.TransferContract"
+        },
+        "type": "TransferContract"
+      }
+    ],
+    "ref_block_bytes": "01aa",
+    "ref_block_hash": "ea2cf51f1b6cba3a",
+    "expiration": 1562703801000,
+    "timestamp": 1562703743117
+  },
+  "raw_data_hex": "0a0201aa2208ea2cf51f1b6cba3a40a8d59ec3bd2d5a69080112650a2d747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e5472616e73666572436f6e747261637412340a1532b436c96c6de1f50a160ed307317c275424dbe4f2121532613f654ba1a3e43cd3120c344e32e68c67a77f271880ce87914a708d919bc3bd2d"
+}
 ```
 
 ### getTransactionFromBlock
@@ -104,22 +159,7 @@ mcashWeb.mcash.getTransaction("87692949ef7902fa22e6752003edad1b148ee1fcef1ee43f8
 ```
 mcashWeb.mcash.getTransactionFromBlock(380087);
 ```
-##### Output
-```
-```
 
-### getTransactionInfo
-##### Parameters
-|Parameter|Description|Data Type|
-|--|--|--|
-|Transaction ID|Transaction ID|string|
-##### Example
-```
-mcashWeb.mcash.getTransactionInfo("87692949ef7902fa22e6752003edad1b148ee1fcef1ee43f87e572912ee46379");
-```
-##### Output
-```
-```
 
 ### sendRawTransaction
 ##### Parameters
