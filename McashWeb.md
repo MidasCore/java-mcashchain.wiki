@@ -1,6 +1,12 @@
 # McashWeb
-### Mcash Object
-
+### McashWeb Object
+```
+const mcashWeb = new McashWeb({
+    fullHost: 'https://mainnet.mcash.network',
+    privateKey: 'your private key'
+  }
+)
+```
 ### address
 Helper object that allows you to convert between hex / base58 and private key representations of a address. Note: If you wish to convert generic data to hexadecimal strings, please use the function McashWeb.toHex.
 ```
