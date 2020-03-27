@@ -21,18 +21,16 @@ OpenJDK 64-Bit Server VM (build 25.212-b03, mixed mode)
 
 ## 2. Download executable JAR
 ```
-wget https://github.com/MidasCore/java-mcashchain/releases/download/v0.1.0/FullNode.jar -o FullNode.jar
+wget https://github.com/MidasCore/java-mcashchain/releases/download/v0.2.0/FullNode.jar -o FullNode.jar
 ```
 ## 3. Download config file (mainnet)
 ```
-wget https://github.com/MidasCore/java-mcashchain/releases/download/v0.1.0/config.conf -o config.conf
+wget https://github.com/MidasCore/java-mcashchain/releases/download/v0.2.0/config.conf -o config.conf
 ```
 ## 4. Run full node
 ```
 nohup java -jar FullNode.jar -p your_supernode_private_key --witness -c config.conf > /dev/null 2>&1 &
 ```
-
-
 # Stop full node
 ```
 kill `ps -ef | grep  FullNode.jar | grep java | grep -v grep | awk '{print $2}'`
